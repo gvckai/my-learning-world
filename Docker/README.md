@@ -41,8 +41,92 @@ sudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin dock
 sudo systemctl enable --now docker
 ```
 ```
-usermod _aG docker ec2-user
+sudo usermod -aG docker ec2-user
 ```
 ```
 exit and login again
 ```
+
+```
+id ec2-user
+```
+- **uid=1001(ec2-user) gid=1001(ec2-user) groups=1001(ec2-user),989(docker)**
+
+1. **Working with Images**
+ 
+ `docker pull <image>:<tag>` — Download an image from a registry (such as docker pull nginx:latest)
+ 
+ `docker build -t <name>:<tag>` . — Build an image from a Dockerfile in the current directory.
+
+ `docker images` — List locally stored images.
+
+ `docker tag <source_image> <target_image>` — Create a new tag/name for an existing image.
+
+ `docker push <username>/<image>:<tag>` — Upload an image to Docker Hub or another registry after running docker login
+
+ `docker rmi <image_id_or_name>` — Remove an unused image (-f to force)
+
+ 2. **Running and Managing Containers**
+`docker run -d --name <name> -p <host_port>:<container_port> <image>` — Create and start a container in detached (background) mode with port mapping.`upGrad`
+
+`docker run -it --rm <image> sh` — Start an interactive shell inside a container and auto-remove it when you exit.   ``Docker`
+
+`docker ps` — List currently running containers.  `Docker`
+
+docker ps -a — List all containers, including stopped/exited ones.   
+TecMint: Linux Howtos, Tutorials & Guides
+
+docker start <container> / docker stop <container> / docker restart <container> — Control container lifecycle.   
+Coursera
+
+docker rm <container> — Delete a stopped container (-f to force-remove a running one).   
+Docker
+
+3. Troubleshooting, Logs, and Shell Access
+docker logs -f <container> — Stream container standard output and error logs in real time.   
+Docker
+
+docker exec -it <container> /bin/bash (or sh) — Open a shell inside an already running container to inspect files or environment variables.   
+Docker
+
+docker inspect <container_or_image> — View full JSON configuration, IP address, mounts, and network settings.   
+Medium
+
+docker stats — View live CPU, memory, network, and disk I/O usage across running containers.   
+TecMint: Linux Howtos, Tutorials & Guides
+
+docker cp <container>:/path/in/container ./local/path — Copy files between a container and the host machine.   
+Medium
+
+4. Volumes, Networks, and Compose
+docker volume create <vol_name> & docker volume ls — Create and list persistent storage volumes.   
+Medium
+
+docker network create <net_name> & docker network ls — Create and list container networks.   
+Coursera
+
+docker compose up -d — Build and start multi-container services defined in compose.yaml / docker-compose.yml.   
+Medium
+
+docker compose down — Stop and remove containers and default networks created by Compose.   
+Medium
+
+5. Cleanup and System Health
+docker system df — Check how much disk space images, containers, volumes, and build cache use.
+
+docker container prune — Remove all stopped containers.   
+Coursera
+
+docker image prune — Remove unused/dangling images.   
+TecMint: Linux Howtos, Tutorials & Guides
+
+docker system prune — Remove unused containers, networks, and images (add --volumes only when you are sure no needed volume data is unused).   
+Medium
+
+Quick Reference Table
+Goal	Command
+Run web app in background on port 8080	docker run -d --name web -p 8080:80 nginx
+See all containers	docker ps -a
+Tail container logs	docker logs -f web
+Enter running container shell	docker exec -it web sh
+Free disk space from stopped/unused items	docker system prune
