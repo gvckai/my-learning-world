@@ -1,4 +1,5 @@
 FROM almalinux:9
-LABEL course="Docker" \
-      trainer="JSiva Kumar" \
-      duration="140 Hours"
+LABLE course="Dockey" \
+      author="Sivakumar" \
+      duration="12hourse" \
+      description="This is a sample dockerfile for learning purpose"
