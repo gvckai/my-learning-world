@@ -1,3 +1,6 @@
 FROM almalinux:9
 RUN dnf install nginx -y
-CMD ["nginx", "-g", "daemon off;"]
+# this will create robhoshop user
+RUN useradd roboshop
+USER roboshop
+CMD ["sleep", "2000"]
