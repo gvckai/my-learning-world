@@ -252,7 +252,7 @@ we can have multiple instractions in docker file
 
 ## CMD instraction
 - it is used to create container from the images
- CMD ["nginx", "-g", "daemon off;"]
+ **CMD ["nginx", "-g", "daemon off;"]**
  docker run -d 
 
  |RUN|CMD|
