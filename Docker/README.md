@@ -257,8 +257,8 @@ we can have multiple instractions in docker file
 
  |RUN|CMD|
  |---|---|
- |Run instruction executes at the tile of image building | CDM instruction executes at the time of strting container|
- |one Dockerfile can have multiple RUN instruction| only One CMD instruction|
+ |**Run instruction executes at the tile of image building** | **CDM instruction executes at the time of strting container**|
+ |**One Dockerfile can have multiple RUN instruction**| **Only One CMD instruction**|
 
 
 
