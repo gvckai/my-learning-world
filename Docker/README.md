@@ -253,6 +253,9 @@ we can have multiple instractions in docker file
  |**Run instruction executes at the time of image building** | **CDM instruction executes at the time of strting container**|
  |**One Dockerfile can have multiple RUN instructions**| **Only One CMD instruction** If we have multiple CMD instructions last instruction overwrite|
 
+ ## EXPOSE Instruction
+ - It is useed to for documentation purpose to let the user know what ports this container isopening. it will not open the ports just for information purpose
+
 
 
 
