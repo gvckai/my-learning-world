@@ -87,42 +87,35 @@ id ec2-user
 ```
 - **uid=1001(ec2-user) gid=1001(ec2-user) groups=1001(ec2-user),989(docker)**
 
-1. **Working with Images**
+# Working with Images
  
- `docker pull <image>:<tag>` — Download an image from a registry (such as docker pull nginx:latest)
+ - **`docker pull <image>:<tag>`** — **Download an image from a registry (such as docker pull nginx:latest)**
  
- `docker build -t <name>:<tag>` . — Build an image from a Dockerfile in the current directory.
+ - **`docker build -t <name>:<tag>`** . — **Build an image from a Dockerfile in the current directory.**
 
- `docker images` — List locally stored images.
+ - **`docker images`** — **List locally stored images.**
 
- `docker tag <source_image> <target_image>` — Create a new tag/name for an existing image.
+ - **`docker tag <source_image> <target_image>`** **— Create a new tag/name for an existing image.**
 
- `docker push <username>/<image>:<tag>` — Upload an image to Docker Hub or another registry after running docker login
+ - **`docker push <username>/<image>:<tag>`** **— Upload an image to Docker Hub or another registry after running docker login**
 
- `docker rmi <image_id_or_name>` — Remove an unused image (-f to force)
+ - **`docker rmi <image_id_or_name>`** **— Remove an unused image (-f to force)**
+ 
+ ## Running and Managing Containers
+- **`docker run -d --name <name> -p <host_port>:<container_port> <image>`** — **Create and start a container in detached (background) mode with port mapping.`upGrad`**
 
- 2. **Running and Managing Containers**
-`docker run -d --name <name> -p <host_port>:<container_port> <image>` — Create and start a container in detached (background) mode with port mapping.`upGrad`
+- **`docker run -it --rm <image> sh`** — **Start an interactive shell inside a container and auto-remove it when you exit.   `Docker`**
 
-`docker run -it --rm <image> sh` — Start an interactive shell inside a container and auto-remove it when you exit.   ``Docker`
+- **`docker ps`** — **List currently running containers.  `Docker`**
 
-`docker ps` — List currently running containers.  `Docker`
+- **`docker ps -a`** — **List all containers, including stopped/exited ones.**
+- **docker start** **`<container>`** /** docker stop** **`<container>`** / **docker restart** **`<container>`** — **Control container lifecycle.**   
 
-docker ps -a — List all containers, including stopped/exited ones.   
-TecMint: Linux Howtos, Tutorials & Guides
+- **docker rm** **`<container>`** — **Delete a stopped container (-f to force-remove a running one).  Docker**
 
-docker start <container> / docker stop <container> / docker restart <container> — Control container lifecycle.   
-Coursera
-
-docker rm <container> — Delete a stopped container (-f to force-remove a running one).   
-Docker
-
-3. Troubleshooting, Logs, and Shell Access
-docker logs -f <container> — Stream container standard output and error logs in real time.   
-Docker
-
-docker exec -it <container> /bin/bash (or sh) — Open a shell inside an already running container to inspect files or environment variables.   
-Docker
+## Troubleshooting, Logs, and Shell Access
+- **docker logs -f `<container>`** — **Stream container standard output and error logs in real time.**   
+- **docker exec -it `<container>`** **/bin/bash (or sh) — Open a shell inside an already running container to inspect files or environment variables.**   
 
 docker inspect <container_or_image> — View full JSON configuration, IP address, mounts, and network settings.   
 Medium
