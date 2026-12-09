@@ -245,6 +245,14 @@ docker push gvckcna/from:v1
 
 ## RUN instraction
 it is used to install package, confugure image etc.
+we can have multiple instractions in docker file
+ - one image has multiple run instatctions 
+  FROM almalinux:9
+  RUN dnf install nginx -y
+
+## CMD instraction
+- it is used to create container from the images
+ CMD ["nginx", "-g", "daemon off;"]
 
 
 
