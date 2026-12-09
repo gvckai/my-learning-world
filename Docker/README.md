@@ -1,3 +1,38 @@
+## Legacy technology
+- Frontend+Backend -> Servlets, JSP, JDBC, etc.
+- roboshop -> frontend+backend -> we should develop in single programming language
+- bare metal servers -> 30days
+- booting time -> from the time we get the server to the application running inside it 
+- 2010-> Angular JS
+- Frontend and backend are divided and connected through API
+- Monolithic services
+- Virtulisation
+- Baremetal + Hypervisor (Host OS) + VM (Guest OS+RAM+CPU+HD)
+- day -> we can create
+- roboshop-frontend
+- roboshop-backend
+- 2015/2016 containerisation
+- catalogue cart user shipping payment ratings dispatch -> Modular VM
+- each component can be developed in iff languages
+- each component is loosely coupled with API
+
+- for resource utilisation. we create containers inside VM. our application run inside container
+- Bare Metal + VM + Containers (few resources are private, few resources are shared) 
+- 1. **less booting time with in sec**
+- 2. **dynamic resource utilisation**
+- 3. **less size**
+- 4. **more portability**
+- 5. **immutable **
+- 6. **scalable and reliable**
+- 7. **less privacy --> but we can address this**
+- build the image
+- run the image
+- image
+- Container -> Running instance of 
+- AMI -> OS + System packages + application run time +app code +app libraries + service files --> AMI
+- Image = Bare main OS + Required packaes + app code + libraries + required files alpine -> 500Mb
+- Embedded OS
+
 ## /dev/mapper/RootVG-varVol    xfs       2.0G  556M  1.4G  28% /var
 ```
 sudo lsblk
@@ -27,7 +62,7 @@ nvme0n1              259:0    0   50G  0 disk
  ```
  ## /dev/mapper/RootVG-varVol    xfs        32G  776M   32G   3% /var
 ## Install Docker
-
+## docker installation 
 ```
 sudo dnf -y install dnf-plugins-core
 ```
@@ -130,6 +165,74 @@ See all containers	docker ps -a
 Tail container logs	docker logs -f web
 Enter running container shell	docker exec -it web sh
 Free disk space from stopped/unused items	docker system prune
+```
+docker images
+# it will show the images
+```
+```
+docker pa 
+#it will show the running container in the 
+```
+```
+docker pull nginx:latest
+```
+```
+docker create nginx
+```
+```
+docker start 4facfcf7d1ec # container ID
+# start the container
+docker ps 
+```
+- If you want to remove the container 
+```
+docker rm -f container ID
+```
+If you want to remove images in docker 
+```
+docker rmi image id or image name
+```
+```
+docker run  nginx - it will pull and create container and start
+docker run nginx = pull + creat + start -> in foreground
+```
+
+## Remember
+- **one container is a process inside linux server**
+- **it should run in foreround but we need to take it into background**
+- **we can not aceeass systemctl inside containers**
+
+**we need to take background**
+ - **docker run -d nginx**
+ - **-d - detached mode**
+
+`docker run -d -p 80:80 nginx`
+`docker run -d -p 8080:80 nginx`
+-p port mapping
+
+### if you want to login into container 
+
+`docker exec -it acb733b574d5 bash/sh`: container id **-it intaractive terminal**
+### if you want to check logs 
+- `docker logs acb733b574d5` 
+### if you want to check running logs 
+- `docker logs -f acb733b574d5`
+### How much memory container takes 
+ - `docker stats` 
+### If you want to inspect 
+- `docker inspect container id`
+### if you wnat to create name for container 
+ `docker run -d -p 8081:80 --name fronttend nginx`
+### if you want to remove all containers 
+- docker ps -a -q
+- docker rm -f `docker ps -a -q` : remove all the containers
+# Now we need to create our own  image
+that is 
+- Docker file 
+ - Instructions to create custome docker images
+
+
+
 
 ## thir Class
  - **build** the image -> docker build
