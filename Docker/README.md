@@ -230,6 +230,21 @@ docker run nginx = pull + creat + start -> in foreground
 that is 
 - Docker file 
  - Instructions to create custome docker images
+## FROM instractons :
+- FROM should be the first instraction in Dockerfile. It reffers base OS.
+ - docker build -t from:v1 .
+  - dot repragents current directory
+we canot push into docker gub
+docker push from:v1 we can not push by using this command
+we can tag 
+ docker tag from:v1 docker.io/gvckcna/from:v1
+if you want to push docker hub
+   - docker login -u gvckcna then enter
+   - provide passord
+docker push gvckcna/from:v1
+
+## RUN instraction
+it is used to install package, confugure image etc.
 
 
 
