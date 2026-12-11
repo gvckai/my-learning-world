@@ -256,6 +256,17 @@ we can have multiple instractions in docker file
  ## EXPOSE Instruction
  - It is useed to for documentation purpose to let the user know what ports this container isopening. it will not open the ports just for information purpose
 
+## ENV Instruction
+- It is used to provide environment of the container as key value pair
+ - ENV key="value" \
+       key-1="value-1" 
+## COPY Instruction
+ - It is used to copy the files from local to image.
+
+## ADD Instruction
+ - ADD instruction is also used to copy files from local to image. but it has 2 extra capabilities
+  1. ADD instruction can fetch content from internet directly.
+  2. It can untar the file  utomatically insile image 
 
 
 
