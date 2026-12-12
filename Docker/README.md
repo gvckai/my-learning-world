@@ -268,6 +268,15 @@ we can have multiple instractions in docker file
   1. ADD instruction can fetch content from internet directly.
   2. It can untar the file  utomatically insile image 
 
+## ENTRYPOINT Instruction
+- It is alsoused to start the container
+## CMD VS ENTRYPOINT
+
+| CMD | ENTRYPOINT|
+|---|---|
+|CMD command can be overriden.|
+
+
 
 
 ## thir Class
