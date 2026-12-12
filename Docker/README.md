@@ -288,6 +288,7 @@ WORKDIR instruction is used to change the directory
 changing directory inside image will not work with CD instruction, we need to use WORKDIR
 ## ARG
 ARG instruction is used to set the variables at build time, we can not access arg value in the container
+ARG can be the first instruction to supply variable to FROM instruction only you can not access after FROM instruction
 
 ```
 docker build --build-arg course=devsecops -t arg:v1 .
