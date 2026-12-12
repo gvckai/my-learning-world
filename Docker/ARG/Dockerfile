@@ -3,6 +3,7 @@ ARG course="docker" \
     trainer="sivakumar" \
     duration="10HR"
 RUN echo "course name: ${course}, trainer name: ${trainer}, duration:${duration}"
+CMD ["sleep", "300"]
 
 # ARG version
 # FROM almalinux:${version:-9}
