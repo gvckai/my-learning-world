@@ -274,7 +274,12 @@ we can have multiple instractions in docker file
 
 | CMD | ENTRYPOINT|
 |---|---|
-|CMD command can be overriden.|
+|CMD command can be overriden.| ENTRYPOINT can not be overriden. If we try to do it will go and append|
+|CMD can be used as supplier of default arguments to ENTRYPOINT command| |
+
+```
+docker ps -a --no-trunc
+```
 
 
 
