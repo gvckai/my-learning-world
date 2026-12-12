@@ -292,6 +292,7 @@ ARG can be the first instruction to supply variable to FROM instruction only you
 
 ```
 docker build --build-arg course=devsecops -t arg:v1 .
+docker build --build-arg version=10 -t arg:v1 .
 ```
 
 ## thir Class
