@@ -286,6 +286,8 @@ USER instruction is used to let container know with which user it should run the
 ## WORKDIR
 WORKDIR instruction is used to change the directory 
 changing directory inside image will not work with CD instruction, we need to use WORKDIR
+## ARG
+ARG instruction is used to set the variables at build time
 
 
 

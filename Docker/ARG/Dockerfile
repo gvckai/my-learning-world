@@ -1,10 +1,15 @@
-ARG version
-FROM almalinux:${version:-9}
+FROM almalinux:9
 ARG course="docker" \
     trainer="sivakumar" \
-    duration="12HR"
-ENV course=${course} \
-    trainer=${trainer} \
-    duration=${duration}
-    RUN echo "course name: ${course}, trainer name: ${trainer} duration:${duration} version:${version}"
-    CMD ["sleep", "300"]
+    duration="10HR"
+
+# ARG version
+# FROM almalinux:${version:-9}
+# ARG course="docker" \
+#     trainer="sivakumar" \
+#     duration="12HR"
+# ENV course=${course} \
+#     trainer=${trainer} \
+#     duration=${duration}
+#     RUN echo "course name: ${course}, trainer name: ${trainer} duration:${duration} version:${version}"
+#     CMD ["sleep", "300"]
